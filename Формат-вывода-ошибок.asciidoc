@@ -211,8 +211,97 @@ TODO callstack + надо ли указывать функцию, в котор�
  * циклы использования.
 
 ```
+
 {
   "init": <stack trace>,
   "uses": [<stack trace>, ...]
 }
 ```
+.Ошибки Максима
+
+Отсутствие Main
+```
+  {
+    "error_code" : "LuNA_12",
+    "lines" : [],
+    "details" : {}
+  }
+```
+
+ 
+Неиспользованное имя
+ ```
+  {
+    "error_code" : "LuNA_10",
+    "lines" : [1],
+    "details" : { 
+      "name" : "x" 
+    }
+  }
+```
+Попытка использования необъявленного ФД
+ ```
+  {
+    "error_code" : "LuNA_14",
+    "lines" : [ 1, 2, 3 ],
+    "details" : {
+      "name" : "x"
+    }
+  }
+ ```
+Импорт нескольких разных функций по одним алиасом
+ ```
+  {
+    "error_code" : "LuNA_11",
+    "lines" : [ 1, 2, 3 ],
+    "details" : {
+      "name" : "init"
+    }
+  }
+ ```
+
+Несуществующая LuNA-подпрограмма
+  {
+    "error_code" : "LuNA_2",
+    "lines" : [ 1, 2, 3 ],
+    "details" : {
+      "call" : "main"
+    }
+  }
+
+Несоответствие типов аргументов при вызове структурированного ФК
+  {
+    "error_code" : "LuNA_4",
+    "lines" : [ 1, 2, 3 ],
+    "details" : {
+      "types" : [
+        { "expected_type" : "int", "got_type" : "string"},
+        { "expected_type" : "int", "got_type" : "name" }
+      ]
+    }
+  }
+
+Два или более объявлений ФД в подпрограмме
+  {
+    "error_code" : "LuNA_7",
+    "lines" : [ 1, 2, 3 ],
+    "details" : {
+      "name" : "x"
+    }
+  }
+Повторное определение ФК  
+  {
+    "error_code" : "LuNA_16",
+    "lines" : [ 1, 2, 3 ],
+    "details" : {
+      "name" : "main"
+    }
+  }
+Импорт несуществующей С/C++ функции
+  {
+    "error_code" : "LuNA_17",
+    "lines" : [ 1, 2, 3 ],
+    "details" : {
+      "name" : "c_init"
+    }
+  }
