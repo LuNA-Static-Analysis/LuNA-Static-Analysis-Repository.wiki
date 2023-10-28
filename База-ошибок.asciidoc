@@ -227,4 +227,4 @@ sub main(){
 
 Реакция:
 
-TODO
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/14-reaction.png[]
