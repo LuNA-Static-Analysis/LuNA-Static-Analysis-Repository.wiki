@@ -389,3 +389,27 @@ LUNA18.2 -> в `"details"` будет `"last"`
     }
   }
 ```
+**Разрабатываемый формат:**
+----
+
+[
+  {
+    "error_code": "LUNAnn",
+    "details": {
+      "name": "x",
+      "declared_in": ["main", "do_things"],
+      "initialisations": [
+        [
+          {"file": "main.fa", "line": 18},
+          {"file": "main.fa", "line": 32}
+        ],
+        [
+          {"file": "main.fa", "line": 19},
+          {"file": "main.fa", "line": 32}
+        ]
+      ]
+    }
+  }
+]
+
+----
