@@ -186,7 +186,7 @@ TODO callstack (см. вторую ошибку)
 }
 ----
 
-3. *Неиспользуемый ФД*: код ошибки, файл где ФД объявляется, где ФД определяется (строка, вероятно стектрейс), его имя.
+3. (WARNING) *Неиспользуемый ФД*: код ошибки, файл где ФД объявляется, где ФД определяется (строка, вероятно стектрейс), его имя.
 TODO callstack + надо ли указывать функцию, в которой инициализация происходит, или строки хватит?
 ----
 {
@@ -196,7 +196,7 @@ TODO callstack + надо ли указывать функцию, в котор�
         "declaration": {"file": "main.fa", "line": 15},
         "definitions": [
             {"file": "main.fa", "line": 16, "name": "init"},
-            {"file": "main.fa", "line": 17, "name": "init"}
+/*УДАЛИТЬ*/            {"file": "main.fa", "line": 17, "name": "init"}
         ]
     }
 }
@@ -301,7 +301,7 @@ LUNA18.2 -> в `"details"` будет `"last"`
   }
 ```
 
-Неиспользованное имя
+/*ЭТО ОШИБКА ВАСИЛИЯ - "НЕИСПОЛЬЗУЕМЫЙ ФД"*/ Неиспользованное имя 
 ```
   {
     "error_code" : "LuNA_10",
@@ -391,25 +391,66 @@ LUNA18.2 -> в `"details"` будет `"last"`
 ```
 **Разрабатываемый формат:**
 ----
-
+ВАРИАНТ 1
 [
   {
     "error_code": "LUNAnn",
     "details": {
-      "name": "x",
-      "declared_in": ["main", "do_things"],
-      "initialisations": [
-        [
-          {"file": "main.fa", "line": 18},
-          {"file": "main.fa", "line": 32}
-        ],
-        [
-          {"file": "main.fa", "line": 19},
-          {"file": "main.fa", "line": 32}
-        ]
-      ]
+      df {
+         "name": "x",
+         "declared_in": ["main", "do_things"],
+         "initialisations": [
+          [
+             {"file": "main.fa", "line": 18},
+             {"file": "main.fa", "line": 32}
+          ],
+          [
+             {"file": "main.fa", "line": 19},
+             {"file": "main.fa", "line": 32}
+          ]
+          ]
+      },
+      df {
+         ...
+      },
+      ...
+      proc{...}
     }
   }
 ]
 
 ----
+ВАРИАНТ 2
+[
+  {
+    "error_code": "LUNAnn",
+    "details": [
+           {"file": "file2.fa", "line": kk, "statement": "text", "proc":{"name":"proc_name", "status":"definition", "arg":{"name":"arg_name", "type":"int"} }, "alias":{"name":"set_df","func":"set_int"}, "df":{"name": "x", "action": "declaration", "callstack":{...}, "cycle":{"first":"value1", "last":"value2"}  } }
+           ...
+           {"file": "file1.fa", "line": mm, "statement": "text", "proc":{"name":"proc_name", "status":"call", "arg":{"name":"arg_name", "type":"real"}}, "alias":{"name":"set_df","func":"set_float"}, "df":[{"name": "x", "action": "use", "callstack":{...}}, {"name": "y", "action": "use"}, "callstack":{...}, "cycle":{"first":"value1", "last":"value2"}]},
+           ...
+           {"file": "file2.fa", "line": kk, "statement": "text", "df":{"name": "x", "action": "initialization"} }
+           ...
+           {"file": "file2.fa", "line": kk, "statement": "text", "df":{"name": "x", "action": "use"} }
+
+    ]
+  }  
+]
+
+
+
+f2( name m) {
+    print("Vasya");
+}
+
+f1( name a, name b) {
+   f2(a);
+}
+
+main() {
+   df x, y;
+   set_int(x, 2);
+   ...
+   f1(x, y);
+   ...
+}
