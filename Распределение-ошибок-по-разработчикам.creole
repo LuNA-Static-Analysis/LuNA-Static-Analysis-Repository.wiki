@@ -1,6 +1,6 @@
 Старая таблица: https://docs.google.com/spreadsheets/d/1M71McskcHVhJutFKGDowWUywMdEtFNviVPdL-VSme6Y/edit?usp=sharing
 
-| 0  | Неясно как делать/ещё не думал |
+| 0  | Не ясно как делать/ещё не думал |
 | 1 | Знаю как делать и в будущем сделаю |
 | 2  | Cделано  |
 | 3  | В процессе создания  |
