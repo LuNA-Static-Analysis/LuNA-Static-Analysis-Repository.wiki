@@ -242,7 +242,6 @@ LUNA18.2 -> в `"details"` будет `"last"`
 ```
   {
     "error_code" : "LuNA_12",
-    "lines" : [],
     "details" : {}
   }
 ```
@@ -251,7 +250,6 @@ LUNA18.2 -> в `"details"` будет `"last"`
 ```
   {
     "error_code" : "LuNA_10",
-    "lines" : [1],
     "details" : { 
       "name" : "x" 
     }
@@ -262,9 +260,8 @@ LUNA18.2 -> в `"details"` будет `"last"`
 ```
   {
     "error_code" : "LuNA_14",
-    "lines" : [ 1, 2, 3 ],
     "details" : {
-      "name" : "x"
+      "df_decls" [df {...}, df {...}, ..., df {...}]
     }
   }
 ```
@@ -273,9 +270,8 @@ LUNA18.2 -> в `"details"` будет `"last"`
 ```
   {
     "error_code" : "LuNA_11",
-    "lines" : [ 1, 2, 3 ],
     "details" : {
-      "name" : "init"
+      "cf_imports" : [ cf {...}, cf {...}, ..., cf {...}]
     }
   }
 ```
@@ -284,9 +280,8 @@ LUNA18.2 -> в `"details"` будет `"last"`
 ```
   {
     "error_code" : "LuNA_2",
-    "lines" : [ 1, 2, 3 ],
     "details" : {
-      "call" : "main"
+      cf {...}
     }
   }
 ```
@@ -295,11 +290,9 @@ LUNA18.2 -> в `"details"` будет `"last"`
 ```  
 {
     "error_code" : "LuNA_4",
-    "lines" : [ 1, 2, 3 ],
     "details" : {
-      "types" : [
-        { "expected_type" : "int", "got_type" : "string"},
-        { "expected_type" : "int", "got_type" : "name" }
+         "cf_decl" : cf {...},
+         "cf_calls" : [ cf {...}, cf {...}, ..., cf {...} ]
       ]
     }
   }
@@ -308,9 +301,8 @@ LUNA18.2 -> в `"details"` будет `"last"`
 ```
   {
     "error_code" : "LuNA_7",
-    "lines" : [ 1, 2, 3 ],
     "details" : {
-      "name" : "x"
+      "df_decls" : [ df {...}, df {...}, ..., df {...} ]
     }
   }
 ```
@@ -319,9 +311,8 @@ LUNA18.2 -> в `"details"` будет `"last"`
 ```
   {
     "error_code" : "LuNA_16",
-    "lines" : [ 1, 2, 3 ],
     "details" : {
-      "name" : "main"
+      "cfs" : [ cf {...}, cf {...}, cf {...} ] 
     }
   }
 ```
@@ -329,12 +320,12 @@ LUNA18.2 -> в `"details"` будет `"last"`
 ```
   {
     "error_code" : "LuNA_17",
-    "lines" : [ 1, 2, 3 ],
     "details" : {
-      "name" : "c_init"
+      cf {...}
     }
   }
 ```
+
 **Разрабатываемый формат:**
 ----
 ВАРИАНТ 1
