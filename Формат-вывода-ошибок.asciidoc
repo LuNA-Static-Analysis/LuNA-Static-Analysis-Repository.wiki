@@ -153,85 +153,22 @@ _Пример:_
 1. *Несоответствие границ циклов инициализации и использования*:
 Предположим, что цикл инициализации единственный. Тогда дополнительная информация должна содержать:
 
- * цикл инициализации (стек вызовов),
- * циклы использования.
+ * `initialized`: `index_range` - цикл инициализации,
+ * `used`: `index_range` - циклы использования.
 
-Пусть, например, LUNA18.1 - несоответсиве нижней границы, LUNA18.1.1 - предупреждение 
-(граница может быть как корректной, так и некорректной в зависимости от значений ФД)
+Варианты ошибки: 
 
-LUNA18.1 -> в `"details"` будет `"first"`
+- LUNA18 - предуспрежедние, нижняя граница;
+- LUNA19 - ошибка, нижняя граница;
+- LUNA20 - предупреждение, верхняя граница;
+- LUNA21 - ошибка, верхняя граница.
 
-LUNA18.2 -> в `"details"` будет `"last"`
-
-```json
+```
 {
-    "error_code": "LUNA18.1.1",
+    "error_code": "LUNA18",
     "details": {
-        "name": "x",
-        "declared": [
-            {
-                "file": "main.fa",
-                "line": 10,
-                "name": "main"
-            },
-            {
-                "file": "main.fa",
-                "line": 5,
-                "name": "run"
-            }
-        ],
-        "initialized": {
-            "var": "i",
-            "first": "0",
-            "call_stack": [
-                {
-                   "file": "main.fa",
-                    "line": 10,
-                    "name": "main"
-                },
-                {
-                    "file": "main.fa",
-                    "line": 5,
-                    "name": "run"
-                },
-                {
-                    "file": "main.fa",
-                    "line": 12,
-                    "name": "for"
-                },
-                {
-                    "file": "main.fa",
-                    "line": 13,
-                    "name": "set_int"
-                }
-            ]
-        },
-        "used": {
-            "var": "j",
-            "first": "M",
-            "call_stack": [
-                {
-                   "file": "main.fa",
-                    "line": 10,
-                    "name": "main"
-                },
-                {
-                    "file": "main.fa",
-                    "line": 5,
-                    "name": "run"
-                },
-                {
-                    "file": "main.fa",
-                    "line": 17,
-                    "name": "for"
-                },
-                {
-                    "file": "main.fa",
-                    "line": 33,
-                    "name": "print"
-                }
-            ]
-        },
+        "initialized": <index_range>,
+        "used": <index_range>
     }
 }
 ```
