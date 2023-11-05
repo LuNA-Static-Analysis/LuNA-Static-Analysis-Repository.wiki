@@ -281,7 +281,7 @@ LUNA18.2 -> в `"details"` будет `"last"`
   {
     "error_code" : "LuNA_2",
     "details" : {
-      cf {...}
+      "cf_calls" : [ cf {...}, cf {...}, ..., cf {...} ]
     }
   }
 ```
