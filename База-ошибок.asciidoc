@@ -228,3 +228,140 @@ sub main(){
 Реакция:
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/14-reaction.png[]
+
+# [15.] Циклическая зависимость по данным: TODO  
+
+LuNA:
+
+----
+import c_init_float(real, name) as initFloat;
+sub main(){
+    df a, b;
+    initFloat(a, b);
+    initFloat(b, a);
+}
+----
+
+Реакция:
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/15-reaction.png[]
+
+# [16.] Повторное определение ФК: TODO  
+
+LuNA:
+
+----
+import c_init_float(real, name) as init;
+import c_init_int(int, name) as init;
+sub main(){
+    df a;
+    init(3, a);
+}
+----
+
+Реакция:
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/16-reaction.png[]
+
+# [17.] Импорт несуществующей C/C++ функции: TODO  
+
+LuNA:
+
+----
+import c_init_float(real, name) as initFloat;// c_init_float() отсутствует в ucodes.cpp
+sub main(){
+    initFloat(3, a);
+}
+----
+
+Реакция:
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/17-reaction.png[]
+
+# [18.] Несоответсвие границ циклов инициалиации и использования: TODO  
+
+LuNA:
+
+----
+todo
+----
+
+Реакция:
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/18-reaction.png[]
+
+# [19.] -/-: TODO  
+
+LuNA:
+
+----
+todo
+----
+
+Реакция:
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/19-reaction.png[]
+
+# [20.] -/-: TODO  
+
+LuNA:
+
+----
+todo
+----
+
+Реакция:
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/20-reaction.png[]
+
+# [21.] -/-: TODO  
+
+LuNA:
+
+----
+todo
+----
+
+Реакция:
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/21-reaction.png[]
+
+# [22.] Шаг цикла использования не кратен шагу цикла инициализации: TODO  
+
+LuNA:
+
+----
+todo
+----
+
+Реакция:
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/22-reaction.png[]
+
+# [23.] Формула в if тождественно истинна/ложна: TODO  
+
+LuNA:
+
+----
+import c_init_float(real, name) as initFloat;
+sub main(){
+    df a;
+    if (1 < 2){
+        initFloat(3, a);
+    }
+}
+----
+
+Реакция: программа срабатывает.
+
+# [24.] Формула в if истинна/ложна во всех путях выполнения: TODO  
+
+LuNA:
+
+----
+todo
+----
+
+Реакция:
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/24-reaction.png[]
