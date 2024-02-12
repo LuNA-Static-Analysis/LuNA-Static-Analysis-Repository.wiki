@@ -359,9 +359,43 @@ sub main(){
 LuNA:
 
 ----
+import c_init_float(real, name) as initFloat;
+sub main(){
+    df a, b, c;
+    init(1, a);
+    init(a + 1, b);
+    if (a < b){
+        initFloat(3, c);
+    }
+}
+----
+
+Реакция: программа сработает.
+
+# [25.] Операторы, возвращающие булево значение, используются в целочисленном контексте ((x > y) - 1): TODO  
+
+LuNA:
+
+----
 todo
 ----
 
 Реакция:
 
-image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/24-reaction.png[]
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/25-reaction.png[]
+
+# [26.] Попытка инициализации неподходящего выражения: TODO  
+
+LuNA:
+
+----
+import c_init_float(real, name) as initFloat;
+sub main(){
+    df a, b;
+    init(1, a + b);
+}
+----
+
+Реакция:
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/26-reaction.png[]
