@@ -2,7 +2,7 @@
 https://docs.google.com/document/d/1MpvkbrxQsMhEDsrDscasZ8YQi_fJa7ouXoH6icD9dAo/edit  
  
 
-# [1.] Несоответствие типов аргументов при вызове атомарного ФК:  
+# [1.] Несоответствие типов аргументов при вызове атомарного ФК  
 
 LuNA:
 
@@ -19,9 +19,11 @@ void printVal(int val) {
 }
 ----
 
-Реакция: вывод случайного целого числа.  
+Реакция:
 
-# [2.] Несуществующая LuNA-подпрограмма:
+вывод случайного целого числа.  
+
+# [2.] Несуществующая LuNA-подпрограмма
 
 LuNA:
 
@@ -34,7 +36,7 @@ import printstr(string) as prints; //неверно написано назва�
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/2-reaction.png[]
 
-# [3.] Повторная инициализация ФД:
+# [3.] Повторная инициализация ФД
 
 LuNA:
 
@@ -57,7 +59,8 @@ void c_init(int val, OutputDF &df){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/3-reaction.png[]
 
-# [4.] Несоответствие типов аргументов при вызове структурированного ФК:
+# [4.] Несоответствие типов аргументов при вызове структурированного ФК
+
 Частный случай: неверный порядок аргументов при вызове.
 
 LuNA:
@@ -72,7 +75,7 @@ init(res[0], 10);
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/4-reaction.png[]
 
-# [5.] Попытка использования неинициализированного ФД:
+# [5.] Попытка использования неинициализированного ФД
 
 LuNA:
 
@@ -97,7 +100,7 @@ for i = 0..1 {
 
 программа зависнет (один блок будет вечно ждать результатов ФВ, хотя самого ФВ нет). Стоит отметить, что ФВ независимы, и программа может частично посчитать необходимое.
 
-# [6.] Несовпадение количества аргументов при объявлении ФК и его вызове:
+# [6.] Несовпадение количества аргументов при объявлении ФК и его вызове
 
 LuNA:
 
@@ -115,7 +118,7 @@ sub main(){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/6-reaction.png[]
 
-# [7.] Два или более объявлений ФД в подпрограмме:
+# [7.] Два или более объявлений ФД в подпрограмме
 
 LuNA:
 
@@ -130,7 +133,7 @@ sub main() {
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/7-reaction.png[]
 
-# [8.] Несоответствие типов LuNA при присваивании:
+# [8.] Несоответствие типов LuNA при присваивании
 
 LuNA:
 
@@ -146,7 +149,7 @@ sub main(){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/8-reaction.png[]
 
-# [9.] Использование ФД после его удаления:
+# [9.] Использование ФД после его удаления
 
 LuNA:
 
@@ -160,7 +163,7 @@ image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/bl
 
 программа срабатывает.
 
-# [10.] Неиспользуемый ФД:
+# [10.] Неиспользуемый ФД
 
 LuNA:
 
@@ -177,7 +180,7 @@ sub main(){
 
 программа сработает.
 
-# [11.] Импорт нескольких разных функций под одним алиасом:
+# [11.] Импорт нескольких разных функций под одним алиасом
 
 LuNA:  
 
@@ -194,7 +197,7 @@ sub main(){
 
 программа сработает, вызовется printb (т.е. вызывается последняя функция).
 
-# [12.] Нет main:
+# [12.] Нет main
 
 LuNA:
 
@@ -204,7 +207,7 @@ image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/bl
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/12-reaction.png[]
 
-# [13.] DF с одинаковыми названиями в одной области видимости:
+# [13.] DF с одинаковыми названиями в одной области видимости
 
 LuNA:
 
@@ -214,7 +217,7 @@ image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/bl
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/13-reaction.png[]
 
-# [14.] Попытка использования необъявленного ФД:  
+# [14.] Попытка использования необъявленного ФД  
 
 LuNA:
 
@@ -229,7 +232,7 @@ sub main(){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/14-reaction.png[]
 
-# [15.] Циклическая зависимость по данным: TODO  
+# [15.] Циклическая зависимость по данным  
 
 LuNA:
 
@@ -244,9 +247,9 @@ sub main(){
 
 Реакция:
 
-image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/15-reaction.png[]
+программа зависнет.
 
-# [16.] Повторное определение ФК: TODO  
+# [16.] Повторное определение ФК TODO  
 
 LuNA:
 
@@ -263,7 +266,7 @@ sub main(){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/16-reaction.png[]
 
-# [17.] Импорт несуществующей C/C++ функции: TODO  
+# [17.] Импорт несуществующей C/C++ функции TODO  
 
 LuNA:
 
@@ -278,7 +281,7 @@ sub main(){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/17-reaction.png[]
 
-# [18.] Несоответсвие границ циклов инициалиации и использования: TODO  
+# [18.] Несоответствие границ циклов инициалиации и использования TODO  
 
 LuNA:
 
@@ -290,7 +293,7 @@ todo
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/18-reaction.png[]
 
-# [19.] -/-: TODO  
+# [19.] -/- TODO  
 
 LuNA:
 
@@ -302,7 +305,7 @@ todo
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/19-reaction.png[]
 
-# [20.] -/-: TODO  
+# [20.] -/- TODO  
 
 LuNA:
 
@@ -314,7 +317,7 @@ todo
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/20-reaction.png[]
 
-# [21.] -/-: TODO  
+# [21.] -/- TODO  
 
 LuNA:
 
@@ -326,7 +329,7 @@ todo
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/21-reaction.png[]
 
-# [22.] Шаг цикла использования не кратен шагу цикла инициализации: TODO  
+# [22.] Шаг цикла использования не кратен шагу цикла инициализации TODO  
 
 LuNA:
 
@@ -338,7 +341,7 @@ todo
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/22-reaction.png[]
 
-# [23.] Формула в if тождественно истинна/ложна: TODO  
+# [23.] Формула в if тождественно истинна/ложна TODO  
 
 LuNA:
 
@@ -352,9 +355,11 @@ sub main(){
 }
 ----
 
-Реакция: программа срабатывает.
+Реакция:
 
-# [24.] Формула в if истинна/ложна во всех путях выполнения: TODO  
+программа сработает.
+
+# [24.] Формула в if истинна/ложна во всех путях выполнения TODO  
 
 LuNA:
 
@@ -372,7 +377,7 @@ sub main(){
 
 Реакция: программа сработает.
 
-# [25.] Операторы, возвращающие булево значение, используются в целочисленном контексте ((x > y) - 1): TODO  
+# [25.] Операторы, возвращающие булево значение, используются в целочисленном контексте ((x > y) - 1) TODO  
 
 LuNA:
 
@@ -384,7 +389,7 @@ todo
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/25-reaction.png[]
 
-# [26.] Попытка инициализации неподходящего выражения: TODO  
+# [26.] Попытка инициализации неподходящего выражения  
 
 LuNA:
 
