@@ -420,3 +420,168 @@ sub main(){
 Реакция:
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/26-reaction.png[]
+
+# [27.] Попытка запросить неинициализированный ФД при помощи 
+request  
+
+LuNA:
+
+----
+sub main() {
+    df x, y;
+    init(1, x);
+    print(x) @ {
+request y;
+    };
+}
+----
+
+Реакция:
+
+программа зависнет в ожидании инициализации запрашиваемого ФД.
+
+# [28.] Попытка использования ФД после превышения допустимого 
+числа запросов  
+
+LuNA:
+
+----
+sub main() {
+    df x;
+    init(1, x) @ {
+        req_count x = 1;
+    };
+    print(x);
+    print(x);
+}
+----
+
+Реакция:
+
+программа зависнет в ожидании инициализации ФД, поскольку он был удален 
+сборщиком мусора после первого использования.
+
+# [29.] Использование ФД после его удаления при помощи соответствующего оператора  
+
+LuNA:
+
+----
+sub main() {
+    df x;
+    init(1, x) --> (x);
+    print(x);
+}
+----
+
+Реакция:
+
+программа зависнет в ожидании инициализации ФД, поскольку он был удален 
+сборщиком мусора вслед за инициализацией.
+
+# [30.] Использование оператора информационной зависимости для 
+структурированного ФК
+
+Уточнение: возможно это баг системы.
+
+LuNA:
+
+----
+sub set_value(int val, name x) {
+    init(1, x);
+}
+
+sub main() {
+    df x, flag;
+    set_value(1, x) >> (flag);
+    if (flag) {
+        print(x);
+    }
+}
+----
+
+Реакция:
+
+программа зависнет, поскольку значение во flag никогда не будет установлено.
+
+# [31.] Не передать значение для nfparam
+
+LuNA:
+
+----
+sub print_value(name x) {
+    print(x);
+} @ {
+    locator_cyclic x => n;
+    nfparam n;
+}
+sub main() {
+    df x;
+    init(1, x);
+    print_value(x);
+} @ {
+    locator_cyclic x => 0;
+}
+----
+
+Реакция:
+
+ошибка в момент попытки выполнить ФВ:
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/31-reaction.png[]
+
+# [32.] Попытка запросить ФД из узла, где его нет
+
+Ошибка характерна только для приложений с числом узлов 
+больше 1. Стоит отметить, что значение ФД будет корректно установлено, в чём 
+можно убедиться, выполнив ФВ, где значение номера узла будет верным.
+
+LuNA:
+
+----
+sub print_value(name x) {
+    print(x);
+} @ {
+    locator_cyclic x => 1;
+}
+
+sub main() {
+    df x;
+    init(1, x) @ { locator_cyclic x => 1;};
+    print(x); /* deadlock */
+    print_value(x); /* 1 */
+} @ {
+    locator_cyclic x => 0;
+}
+----
+
+Реакция:
+
+программа зависнет.
+
+# [33.] Неправильный параметр для nfparam
+
+Ошибка характерна только для приложений с числом узлов 
+больше 1.
+
+LuNA:
+
+----
+sub print_value(name x) {
+    print(x);
+} @ {
+    locator_cyclic x => n;
+    nfparam n;
+}
+sub main() {
+    df x;
+    init(1, x);
+    print_value(x) @ { 
+        nfparam n => 1; 
+    };
+} @ {
+    locator_cyclic x => 0;
+}
+----
+
+Реакция:
+
+программа зависнет.
