@@ -1,14 +1,18 @@
 Старая база:  
 https://docs.google.com/document/d/1MpvkbrxQsMhEDsrDscasZ8YQi_fJa7ouXoH6icD9dAo/edit  
- 
+  
+Примеры программ могут опускать некоторые элементы (наличие ФК main, объявление ФД и атомарных ФК и т.д.).
 
 # [1.] Несоответствие типов аргументов при вызове атомарного ФК  
 
 LuNA:
 
 ----
-import printVal(real) as print;  
-print(1.0);
+import printVal(real) as print;
+
+sub main(){
+    print(1.0);
+}
 ----
 
 C++:
@@ -27,9 +31,12 @@ void printVal(int val) {
 
 LuNA:
 
-----
-print("129.0");  
+----  
 import printstr(string) as prints; //неверно написано название подпрограммы
+
+sub main(){
+    print("129.0");
+}
 ----
 
 Реакция:
@@ -41,10 +48,13 @@ image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/bl
 LuNA:
 
 ----
-import c_init(int, name) as init;  
-df x;  
-init(1, x[1]);  
-init(2, x[1]);  
+import c_init(int, name) as init;
+
+sub main(){
+    df x;  
+    init(1, x[1]);  
+    init(2, x[1]);  
+}
 ----
 
 C++:
@@ -66,9 +76,12 @@ image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/bl
 LuNA:
 
 ----
-import c_init(int, name) as init;  
-df res;  
-init(res[0], 10);
+import c_init(int, name) as init;
+
+sub main(){
+    df res;  
+    init(res[0], 10);
+}
 ----
 
 Реакция:
@@ -80,9 +93,12 @@ image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/bl
 LuNA:
 
 ----
-import c_print(real) as printFloat;  
-df x;  
-printFloat(x[0]);
+import c_print(real) as printFloat;
+
+sub main(){
+    df x;  
+    printFloat(x[0]);
+}
 ----
 
 Может произойти, например, из-за неверного определения границ оператора for (обе границы достигаются):
