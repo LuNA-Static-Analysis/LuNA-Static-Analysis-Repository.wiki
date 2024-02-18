@@ -345,67 +345,101 @@ todo
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/21-reaction.png[]
 
-# [22.] Шаг цикла использования не кратен шагу цикла инициализации TODO  
+# [22.] Шаг цикла использования не кратен шагу цикла инициализации
 
 LuNA:
+```
+import c_init( name, int) as init;
+import c_print( value) as print;
 
-----
-todo
-----
+sub init_1(name arr, int ind) {     
+    init(arr[ind], 0);                     
+}
 
-Реакция:
+sub main() {                            
+    df x;                               
+    for i = 0..100 {
+        init_1(x, 2*i+1);
+    }
 
-image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/22-reaction.png[]
+    for i = 0..66 {
+        print(x[3*i+1]);
+    }
+}
+```
 
-# [23.] Формула в if тождественно истинна/ложна TODO  
+Реакция: Программа зависнет, так как будут использованы неинициализированные ФД.
 
-LuNA:
+# [23.] Формула в if тождественно истинна/ложна 
 
-----
+LuNA (пример 1 - условие всегда ложно):
+```
 import c_init_float(real, name) as initFloat;
+
 sub main(){
-    df a;
-    if (1 < 2){
+    df a, x, y;
+    if 1 == 2 {
         initFloat(3, a);
     }
 }
-----
+```
 
-Реакция:
+Реакция: Программа отработает корректно, но if вместе с его телом можно убрать без изменения поведения программы.
 
-программа сработает.
-
-# [24.] Формула в if истинна/ложна во всех путях выполнения TODO  
-
-LuNA:
-
-----
+LuNA (пример 2 - условие всегда истинно):
+```
 import c_init_float(real, name) as initFloat;
+
 sub main(){
-    df a, b, c;
-    init(1, a);
-    init(a + 1, b);
-    if (a < b){
-        initFloat(3, c);
+    df a, x, y;
+    if x[0] <= y || x[0] > y {
+        initFloat(3, a);
     }
 }
-----
+```
 
-Реакция:
+Реакция: Программа отработает корректно, но if можно заменить его телом без изменения поведения программы.
 
-программа сработает.
-
-# [25.] Операторы, возвращающие булево значение, используются в целочисленном контексте ((x > y) - 1) TODO  
+# [24.] Формула в if истинна/ложна во всех путях выполнения  
 
 LuNA:
+```
+import c_print(int) as print;
 
-----
-todo
-----
+sub print_if_gt_5(int n) {
+    if n > 5 {
+        print(n);
+    }
+}
 
-Реакция:
+sub main() {
+    print_if_gt_5(7); // -> if 7 > 5
+    print_if_gt_5(8); // -> if 8 > 5
+}
+```
 
-image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/25-reaction.png[]
+Реакция: Программа отработает корректно, но if можно заменить его телом.
+
+# [25.] Операторы, возвращающие булево значение, используются в целочисленном контексте
+
+LuNA:
+```
+import c_print(int) as print;
+import c_init(name, int) as init;
+
+sub main() {
+    df x, N;
+
+    init(x, 42);
+    init(N, 10);
+
+    if 0 < x < N {
+        print(x);
+    }
+}
+```
+
+Реакция: Программа напечатает 42, хотя интуиция подсказывает, что 42 не меньше 10. Прчина в том, что в LuNA не поддерживаются цепочки сравнений, и выражение `0 < x < N` будет эквивалентно не `0 < x && x < N`, а `(0 < x) < N`.
 
 # [26.] Попытка инициализации неподходящего выражения  
 
