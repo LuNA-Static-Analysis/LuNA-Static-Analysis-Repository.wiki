@@ -297,60 +297,76 @@ sub main(){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/17-reaction.png[]
 
-# [18.] Несоответствие границ циклов инициалиации и использования TODO  
+# [18.] Несоответствие границ циклов инициалиации и использования - Нижняя граница цикла использования может быть как больше, так и меньше нижней границы цикла инициализации  
 
 LuNA:
+```
+import c_init(name, int) as init;
+import c_print(value) as print;
 
-----
-todo
-----
+sub main() {
+    df x, N, M;
+    // Инициализация M и N
+    for i = N..M { init(x[i], i); }
+    for i = 1..M { print(x[i]); }
+}
+```
+Реакция: В зависимости от значения `N` программа может как отработать корректно, так и зависнуть при попытке распечатать `x[N]..x[0]`, если `N` меньше 1, так как эти ФД не будут инициализированы.
 
-Реакция:
-
-image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/18-reaction.png[]
-
-# [19.] -/- TODO  
-
-LuNA:
-
-----
-todo
-----
-
-Реакция:
-
-image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/19-reaction.png[]
-
-# [20.] -/- TODO  
+# [19.] Несоответствие границ циклов инициалиации и использования - Нижняя граница цикла использования строго меньше нижней границы цикла инициализации
 
 LuNA:
+```
+import c_init(name, int) as init;
+import c_print(value) as print;
 
-----
-todo
-----
+sub main() {
+    df x, N, M;
+    // Инициализация M и N
+    for i = N..M { init(x[i], i); }
+    for i = (N - 2)..M { print(x[i]); }
+}
+```
+Реакция: Программа зависнет при попытке распечатать `x[N-1]` и `x[N-2]`, так как эти ФД не были инициализированы.
 
-Реакция:
-
-image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/20-reaction.png[]
-
-# [21.] -/- TODO  
+# [20.] Несоответствие границ циклов инициалиации и использования - Верхняя граница цикла использования может быть как меньше, так и больше верхней границы цикла инициализации  
 
 LuNA:
+```
+import c_init(name, int) as init;
+import c_print(value) as print;
 
-----
-todo
-----
+sub main() {
+    df x, N;
+    // Инициализация N
+    for i = 1..N { init(x[i], i); }
+    for i = 1..10 { print(x[i]); }
+}
+```
+Реакция: В зависимости от значения `N` программа может как отработать корректно, так и зависнуть при попытке распечатать `x[11]..x[N]`, если `N` больше 10, так как эти ФД не будут инициализированы.
 
-Реакция:
+# [21.] Несоответствие границ циклов инициалиации и использования - Верхняя граница цикла использования строго больше верхней границы цикла инициализации 
 
-image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/21-reaction.png[]
+LuNA:
+```
+import c_init(name, int) as init;
+import c_print(value) as print;
+
+sub main() {
+    df x, N;
+    // Инициализация N
+    for i = 1..N { init(x[i], i); }
+    for i = 1..(N+10) { print(x[i]); }
+}
+```
+Реакция: Программа зависнет при попытке распечатать `x[N+1]..x[N+10]`, так как эти ФД не были инициализированы.
 
 # [22.] Шаг цикла использования не кратен шагу цикла инициализации
 
 LuNA:
 ```
-import c_init( name, int) as init;
-import c_print( value) as print;
+import c_init(name, int) as init;
+import c_print(value) as print;
 
 sub init_1(name arr, int ind) {     
     init(arr[ind], 0);                     
