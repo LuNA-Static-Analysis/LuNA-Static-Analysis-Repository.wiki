@@ -474,6 +474,10 @@ sub main(){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/26-reaction.png[]
 
+Частный случай -- попытка инициализации luna_cast (ошибка на этапе компиляции):
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/26-1-reaction.png[]
+
 # [27.] Попытка запросить неинициализированный ФД при помощи request  
 
 LuNA:
