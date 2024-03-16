@@ -69,7 +69,7 @@ void c_init(int val, OutputDF &df){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/3-reaction.png[]
 
-# [4.] Несоответствие типов аргументов при вызове структурированного ФК
+# [4.] Несоответствие типов аргументов при вызове структурированного ФК ПЕРЕДЕЛАТЬ
 
 Частный случай: неверный порядок аргументов при вызове.
 
