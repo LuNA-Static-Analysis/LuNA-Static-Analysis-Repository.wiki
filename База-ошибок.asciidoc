@@ -39,7 +39,7 @@ sub main(){
 }
 ----
 
-Реакция:
+Реакция: ошибка компиляции
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/2-reaction.png[]
 
@@ -65,11 +65,11 @@ void c_init(int val, OutputDF &df){
 }
 ----
 
-Реакция:
+Реакция: ошибка компиляции
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/3-reaction.png[]
 
-# [4.] Несоответствие типов аргументов LuNA при вызове структурированного ФК 
+# [4.] Несоответствие типов аргументов LuNA при вызове атомарного ФК ТУДУ добавить про стринги и фд сюда
 
 Частный случай: неверный порядок аргументов при вызове.
 
@@ -84,9 +84,13 @@ sub main(){
 }
 ----
 
-Реакция:
+Реакция: ошибка компиляции
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/4-reaction.png[]
+
+В случае использования констант возникает ошибка компиляции, поскольку тип выражений известен. В случае же использования ФД:
+
+ТУДУ
 
 # [5.] Попытка использования неинициализированного ФД
 
