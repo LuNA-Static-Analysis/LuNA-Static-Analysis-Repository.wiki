@@ -3,7 +3,7 @@ https://docs.google.com/document/d/1MpvkbrxQsMhEDsrDscasZ8YQi_fJa7ouXoH6icD9dAo/
   
 Примеры программ могут опускать некоторые элементы (наличие ФК main, объявление ФД и атомарных ФК и т.д.).
 
-# [1.] Несоответствие типов аргументов при вызове атомарного ФК ПЕРЕДЕЛАТЬ + ДОБАВИТЬ РЕАЛЬНУЮ ОШИБКУ
+# [1.] Несоответствие типов аргументов LuNA типам C++ при вызове атомарного ФК
 
 LuNA:
 
@@ -18,7 +18,7 @@ sub main(){
 C++:
 
 ----
-void printVal(int val) {  
+void printVal(int val) {  // int не соответствует real
 	printf(“%d\n”, val);  
 }
 ----
@@ -69,7 +69,7 @@ void c_init(int val, OutputDF &df){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/3-reaction.png[]
 
-# [4.] Несоответствие типов аргументов при вызове структурированного ФК ПЕРЕДЕЛАТЬ
+# [4.] Несоответствие типов аргументов LuNA при вызове структурированного ФК 
 
 Частный случай: неверный порядок аргументов при вызове.
 
