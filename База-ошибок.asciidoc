@@ -69,7 +69,7 @@ void c_init(int val, OutputDF &df){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/3-reaction.png[]
 
-# [4.] Несоответствие типов аргументов LuNA при вызове атомарного ФК ТУДУ добавить про стринги и фд сюда
+# [4.] Несоответствие типов аргументов LuNA при вызове атомарного ФК
 
 Частный случай: неверный порядок аргументов при вызове.
 
@@ -88,9 +88,24 @@ sub main(){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/4-reaction.png[]
 
-В случае использования констант возникает ошибка компиляции, поскольку тип выражений известен. В случае же использования ФД:
+В случае использования констант возникает ошибка компиляции, поскольку тип выражений известен. В случае же использования ФД тип значения известен лишь в рантайме. Попытка пронести string туда, где нужен int (фактически несоответствие типов LuNA и C++):
 
-ТУДУ
+LuNA:
+
+----
+import printfl(real) as print;
+import c_init_string(string, name) as inits;
+sub main(){
+    df a;
+    inits("text", a);
+    print(a);
+}
+----
+
+Реакция: ошибка в рантайме
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/4-1-reaction.png[]
+
 
 # [5.] Попытка использования неинициализированного ФД
 
