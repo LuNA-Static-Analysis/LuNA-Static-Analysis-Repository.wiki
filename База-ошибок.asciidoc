@@ -708,3 +708,37 @@ sub main() {
 Реакция:
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/36-reaction.png[]
+
+# [37.] Нет (гарантированного) цикла инициализации
+
+Ошибка возникает в ситуации, когда для некоторого ФД существуют циклы использования, но циклов инициализации либо вообще нет, либо все 
+циклы инициализации выполняются при условиях, которые не следуют из условий цикла использования.
+
+```
+import c_init(name, int) as init;
+import c_print(value) as print;
+
+sub init_1(name arr, int ind) {     
+    init(arr[ind], 0);                     
+}
+
+sub main() {                            
+    df x, y, z, t, k, a, N, M;
+
+    if N <= 0 {
+        for i = 0..10 { init_1(x, 5*i); }
+    }
+
+    if N > 0 {
+        // Init loop under condition that is not guaranteed
+        for i = 0..10 { print(x[i]); }
+    }
+
+    // No init loop
+    for i = 0..N { print(y[i]); }
+}
+```
+
+Реакция:
+
+Если цикл инициализации не выполнится, программа зависнет при попытке использовать неинициализированные индексы ФД.
