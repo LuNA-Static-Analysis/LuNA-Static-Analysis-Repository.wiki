@@ -694,20 +694,60 @@ sub main() {
 
 # [36.] Попытка индексации объекта, не являющегося ФД
 
+Пример с let, который является фактически подстановкой на стадии компиляции:
+
 LuNA:
 
 ----
 sub main() {
     df a;
     let x = a + 1 {
-        init(1, x[0]);
+        init(1.0, x[0]);
     }
 }
 ----
 
-Реакция:
+Реакция: ошибка компиляции
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/36-reaction.png[]
+
+Примеры с вызовом структурированного ФК (в первом случае ФД это name, во втором real):
+
+LuNA:
+
+----
+sub main() {
+    df a;
+    foo(a + 1);
+}
+
+sub foo(name f){
+        init(1.0, f[0]);
+}
+----
+
+Реакция: ошибка компиляции
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/36-1-reaction.png[]
+
+LuNA:
+
+----
+import c_init_float(real, name) as init;
+sub main() {
+    df a;
+    foo(a + 1);
+}
+
+sub foo(real f){
+        init(1.0, f[0]);
+}
+
+----
+
+Реакция: 
+
+image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/36-2-reaction.png[]
 
 # [37.] Нет (гарантированного) цикла инициализации
 
