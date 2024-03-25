@@ -700,7 +700,7 @@ LuNA:
 sub main() {
     df a;
     let x = a + 1 {
-        init(1, x);
+        init(1, x[0]);
     }
 }
 ----
