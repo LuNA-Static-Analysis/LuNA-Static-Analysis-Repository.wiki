@@ -232,29 +232,31 @@ _Пример:_
 ```
 
 ### Ошибки Максима
-
+#### Есть реализация
 Отсутствие Main
 ```
   {
-    "error_code" : "LuNA_12",
+    "error_code" : "LuNA12",
     "details" : {}
   }
 ```
 
+#### Есть реализация
 Попытка использования необъявленного ФД
 ```
   {
-    "error_code" : "LuNA_14",
+    "error_code" : "LuNA14",
     "details" : {
       "df" : df {...}
     }
   }
 ```
 
+#### Есть реализация
 Импорт нескольких разных функций по одним алиасом
 ```
   {
-    "error_code" : "LuNA_11",
+    "error_code" : "LuNA11",
     "details" : {
       "cf" : cf {...}
     }
@@ -264,18 +266,20 @@ _Пример:_
 Несуществующая LuNA-подпрограмма
 ```
   {
-    "error_code" : "LuNA_2",
+    "error_code" : "LuNA02",
     "details" : {
+      "call_stack_entry" : call_stack_entry,
       "cf" : cf {...}
     }
   }
 ```
-
+#### Есть реализация
 Несоответствие типов аргументов при вызове структурированного ФК
 ```  
 {
-    "error_code" : "LuNA_4",
+    "error_code" : "LuNA04",
     "details" : {
+           "call_stack_entry" : call_stack_entry,
            "cf" : cf {...}
       ]
     }
@@ -284,17 +288,18 @@ _Пример:_
 Два или более объявлений ФД в подпрограмме
 ```
   {
-    "error_code" : "LuNA_7",
+    "error_code" : "LuNA07",
     "details" : {
       "dfs" : df {...}
     }
   }
 ```
 
+#### Есть реализация
 Повторное определение ФК  
 ```
   {
-    "error_code" : "LuNA_16",
+    "error_code" : "LuNA16",
     "details" : {
       "cf" : cf {...}
     }
@@ -303,7 +308,7 @@ _Пример:_
 Импорт несуществующей С/C++ функции
 ```
   {
-    "error_code" : "LuNA_17",
+    "error_code" : "LuNA17",
     "details" : {
       cf {...}
     }
