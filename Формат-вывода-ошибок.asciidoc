@@ -177,8 +177,9 @@ _Пример:_
 ----
 {
     "error_code": "LUNA02",
-    "details": {
-        
+    "details" : {
+      "call_stack_entry": <call_stack_entry>,
+      "cf": <cf>
     }
 }
 ----
@@ -197,11 +198,13 @@ _Пример:_
 ----
 
 **LUNA04. Несоответствие типов аргументов LuNA при вызове атомарного ФК** 
+есть реализация
 ----
 {
     "error_code": "LUNA04",
-    "details": {
-        
+    "details" : {
+           "call_stack_entry": <call_stack_entry>,
+           "cf": <cf>
     }
 }
 ----
@@ -234,7 +237,7 @@ _Пример:_
 {
     "error_code": "LUNA07",
     "details": {
-        
+      "df": <df>
     }
 }
 ----
@@ -263,23 +266,24 @@ _Пример:_
 }
 ----
 
-**LUNA11. Импорт нескольких разных функций под одним алиасом** 
+**LUNA11. Импорт нескольких разных функций под одним алиасом**
+есть реализация
+ТУДУ а где информация о всех объявленных под одним именем ФК?
 ----
 {
     "error_code": "LUNA11",
     "details": {
-        
+        "cf": <cf>
     }
 }
 ----
 
 **LUNA12. Нет main** 
+есть реализация
 ----
 {
     "error_code": "LUNA12",
-    "details": {
-        
-    }
+    "details": {}
 }
 ----
 
@@ -294,11 +298,12 @@ _Пример:_
 ----
 
 **LUNA14. Попытка использования необъявленного ФД** 
+есть реализация
 ----
 {
     "error_code": "LUNA14",
     "details": {
-        
+        "df": <df>
     }
 }
 ----
@@ -313,12 +318,13 @@ _Пример:_
 }
 ----
 
-**LUNA16. Повторное определение ФК** 
+**LUNA16. Повторное определение ФК**
+есть реализация
 ----
 {
     "error_code": "LUNA16",
-    "details": {
-        
+    "details" : {
+      "cf" : cf {...}
     }
 }
 ----
@@ -328,17 +334,31 @@ _Пример:_
 {
     "error_code": "LUNA17",
     "details": {
-        
+      "cf": <cf>
     }
 }
 ----
+
+**Несоответствие границ циклов инициализации и использования**
+Предположим, что цикл инициализации единственный. Тогда дополнительная информация должна содержать:
+
+ * "initialized": <index_range> - цикл инициализации,
+ * "used": <index_range> - циклы использования.
+
+Варианты ошибки: 
+
+- LUNA18 - предупрежедние, нижняя граница;
+- LUNA19 - ошибка, нижняя граница;
+- LUNA20 - предупреждение, верхняя граница;
+- LUNA21 - ошибка, верхняя граница.
 
 **LUNA18. Несоответствие границ циклов инициализации и использования - Нижняя граница цикла использования может быть как больше, так и меньше нижней границы цикла инициализации** 
 ----
 {
     "error_code": "LUNA18",
     "details": {
-        
+        "initialized": <index_range>,
+        "used": <index_range>
     }
 }
 ----
@@ -348,7 +368,8 @@ _Пример:_
 {
     "error_code": "LUNA19",
     "details": {
-        
+        "initialized": <index_range>,
+        "used": <index_range>
     }
 }
 ----
@@ -358,7 +379,8 @@ _Пример:_
 {
     "error_code": "LUNA20",
     "details": {
-        
+        "initialized": <index_range>,
+        "used": <index_range>
     }
 }
 ----
@@ -368,7 +390,8 @@ _Пример:_
 {
     "error_code": "LUNA21",
     "details": {
-        
+        "initialized": <index_range>,
+        "used": <index_range>
     }
 }
 ----
@@ -532,180 +555,3 @@ _Пример:_
     }
 }
 ----
-
-===========================================
-
-1. *Несоответствие границ циклов инициализации и использования*:
-Предположим, что цикл инициализации единственный. Тогда дополнительная информация должна содержать:
-
- * `initialized`: `index_range` - цикл инициализации,
- * `used`: `index_range` - циклы использования.
-
-Варианты ошибки: 
-
-- LUNA18 - предуспрежедние, нижняя граница;
-- LUNA19 - ошибка, нижняя граница;
-- LUNA20 - предупреждение, верхняя граница;
-- LUNA21 - ошибка, верхняя граница.
-
-```
-{
-    "error_code": "LUNA18",
-    "details": {
-        "initialized": <index_range>,
-        "used": <index_range>
-    }
-}
-```
-
-### Ошибки Максима
-#### Есть реализация
-Отсутствие Main
-```
-  {
-    "error_code" : "LuNA12",
-    "details" : {}
-  }
-```
-
-#### Есть реализация
-Попытка использования необъявленного ФД
-```
-  {
-    "error_code" : "LuNA14",
-    "details" : {
-      "df" : df {...}
-    }
-  }
-```
-
-#### Есть реализация
-*ТУДУ а где информация о всех объявленных под одним именем ФК?*
-Импорт нескольких разных функций по одним алиасом
-```
-  {
-    "error_code" : "LuNA11",
-    "details" : {
-      "cf" : cf {...}
-    }
-  }
-```
-*ТУДУ почему только callstack entry, а не весь callstack?*
-Несуществующая LuNA-подпрограмма
-```
-  {
-    "error_code" : "LuNA02",
-    "details" : {
-      "call_stack_entry" : call_stack_entry,
-      "cf" : cf {...}
-    }
-  }
-```
-#### Есть реализация
-Несоответствие типов аргументов при вызове структурированного ФК
-```  
-{
-    "error_code" : "LuNA04",
-    "details" : {
-           "call_stack_entry" : call_stack_entry,
-           "cf" : cf {...}
-      ]
-    }
-  }
-```
-Два или более объявлений ФД в подпрограмме
-```
-  {
-    "error_code" : "LuNA07",
-    "details" : {
-      "dfs" : df {...}
-    }
-  }
-```
-
-#### Есть реализация
-Повторное определение ФК  
-```
-  {
-    "error_code" : "LuNA16",
-    "details" : {
-      "cf" : cf {...}
-    }
-  }
-```
-Импорт несуществующей С/C++ функции
-```
-  {
-    "error_code" : "LuNA17",
-    "details" : {
-      cf {...}
-    }
-  }
-```
-
-**Разрабатываемый формат:**
-----
-ВАРИАНТ 1
-[
-  {
-    "error_code": "LUNAnn",
-    "details": {
-      df {
-         "name": "x",
-         "declared_in": ["main", "do_things"],
-         "initialisations": [
-          [
-             {"file": "main.fa", "line": 18},
-             {"file": "main.fa", "line": 32}
-          ],
-          [
-             {"file": "main.fa", "line": 19},
-             {"file": "main.fa", "line": 32}
-          ]
-          ]
-      },
-      df {
-         ...
-      },
-      ...
-      proc{...}
-    }
-  }
-]
-
-----
-ВАРИАНТ 2
-----
-[
-  {
-    "error_code": "LUNAnn",
-    "details": [
-           {"file": "file2.fa", "line": kk, "statement": "text", "proc":{"name":"proc_name", "status":"definition", "arg":{"name":"arg_name", "type":"int"} }, "alias":{"name":"set_df","func":"set_int"}, "df":{"name": "x", "action": "declaration", "callstack":{...}, "cycle":{"first":"value1", "last":"value2"}  } }
-           ...
-           {"file": "file1.fa", "line": mm, "statement": "text", "proc":{"name":"proc_name", "status":"call", "arg":{"name":"arg_name", "type":"real"}}, "alias":{"name":"set_df","func":"set_float"}, "df":[{"name": "x", "action": "use", "callstack":{...}}, {"name": "y", "action": "use"}, "callstack":{...}, "cycle":{"first":"value1", "last":"value2"}]},
-           ...
-           {"file": "file2.fa", "line": kk, "statement": "text", "df":{"name": "x", "action": "initialization"} }
-           ...
-           {"file": "file2.fa", "line": kk, "statement": "text", "df":{"name": "x", "action": "use"} }
-
-    ]
-  }  
-]
-----
-
-
-f2( name m) {
-    print("Vasya");
-}
-
-f1( name a, name b) {
-   f2(a);
-}
-
-main() {
-   df x, y;
-   set_int(x, 2);
-   ...
-   f1(x, y);
-   ...
-}
