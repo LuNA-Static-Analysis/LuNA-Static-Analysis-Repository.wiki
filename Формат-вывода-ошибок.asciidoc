@@ -74,10 +74,11 @@ _Пример:_
 
 ### *Выражение (_expression_)*
 
+ * `string`: `строка` - само выражение в инфиксной записи.
  * `type`: `строка` - тип выражения:
-    * `"+"`, `"-"`, `"*"`, ... - для арифметических выражений,
-    * `"const"` - для констант,
-    * `"ref"` - для имен.
+ * `"+"`, `"-"`, `"*"`, ... - для арифметических выражений,
+ * `"const"` - для констант,
+ * `"ref"` - для имен.
 
 Если `type` - арифметическая операция:
 
@@ -95,18 +96,20 @@ _Пример:_
 _Пример:_
 ```
 {
+  "string": "1 + x[7]",
   "type": "+",
   "args": [
-    {"type": 
-      "const", 
+    {
+      "string": "1", 
+      "type": "const", 
       "value": 1
     },
     {
+      "string": "x[7]",
       "type": "ref", 
       "name": "x",
       "indices": [
-        {"type": "const", "value": 7},
-
+        {"string": "7", "type": "const", "value": 7},
       ]
     }
   ]
@@ -157,8 +160,8 @@ _Пример:_
 ```
 {
   "var": "i",
-  "first": {"type": "const", "value": 1},
-  "last": {"type": "+", "args": [{"type": "ref", "name": "N"}, {"type": "const", "value": 1}]},
+  "first": {"string": "1", "type": "const", "value": 1},
+  "last": {"string": "N + 1", "type": "+", "args": [{"string": "N", "type": "ref", "name": "N"}, {"string": "1", "type": "const", "value": 1}]},
   "where": [
     ...
   ]
