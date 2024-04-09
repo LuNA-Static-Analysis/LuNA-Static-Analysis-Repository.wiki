@@ -454,7 +454,7 @@ DDG, Prolog
     "error_code": "LUNA23",
     "details": {
         "type": bool,
-        "condition": <_expression_>,
+        "condition": string, //expression
         "where": <_call_stack_entry_>
     }
 }
@@ -469,7 +469,7 @@ DDG, Prolog
     "error_code": "LUNA24",
     "details": {
         "type": bool,
-        "condition": <_expression_>,
+        "condition": string, //expression
         "where": <_call_stack_entry_>
     }
 }
@@ -483,7 +483,7 @@ Prolog
 {
     "error_code": "LUNA25",
     "details": {
-        "bad_expr": <_expression_>,
+        "bad_expr": string, //expression
         "arg_index": int,
         "where": <_call_stack_entry_>
     }
