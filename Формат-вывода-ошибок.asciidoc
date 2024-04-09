@@ -498,7 +498,7 @@ DDG
 {
     "error_code": "LUNA26",
     "details": {
-        "expression": string, 
+        "cf": _<cf>_, 
         "callstack": <_call_stack_> 
     }
 }
