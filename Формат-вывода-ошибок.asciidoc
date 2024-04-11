@@ -170,8 +170,7 @@ DDG, AST
 {
     "error_code": "LUNA02",
     "details" : {
-      "call_stack_entry": <call_stack_entry>,
-      "cf": <cf>
+      "call_stack_entry": <call_stack_entry>
     }
 }
 ----
