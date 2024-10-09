@@ -153,7 +153,7 @@ sub main(){
 
 image:https://github.com/LuNA-Static-Analysis/LuNA-Static-Analysis-Repository/blob/wiki-resources/error-database-pictures/6-reaction.png[]
 
-# [7.] Два или более объявлений ФД в подпрограмме
+# [7.] Многострочная декларация ФД внутри одной области видимости 
 
 LuNA:
 
