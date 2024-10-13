@@ -430,12 +430,14 @@ sub main(){
 
 LuNA (пример 2 - условие всегда истинно):
 ```
-import c_init_float(real, name) as initFloat;
+C++ sub real_set(name x, real v) ${{ x = v; $}}
 
 sub main(){
     df a, x, y;
+    real_set(x[0], 1.0);
+    real_set(y, 2.0);
     if x[0] <= y || x[0] > y {
-        initFloat(3, a);
+        real_set(a, 3.0);
     }
 }
 ```
