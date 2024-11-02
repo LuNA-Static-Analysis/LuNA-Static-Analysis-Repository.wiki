@@ -360,101 +360,35 @@ AST, DDG
 }
 ----
 
-**Несоответствие границ циклов инициализации и использования**
-
-Предположим, что цикл инициализации единственный. Тогда дополнительная информация должна содержать:
-
- * "initialized": <index_range> - цикл инициализации,
- * "used": <index_range> - циклы использования.
-
-Варианты ошибки: 
-
-- LUNA18 - предупрежедние, нижняя граница;
-- LUNA19 - ошибка, нижняя граница;
-- LUNA20 - предупреждение, верхняя граница;
-- LUNA21 - ошибка, верхняя граница.
-
-**LUNA18. Несоответствие границ циклов инициализации и использования - Нижняя граница цикла использования может быть как больше, так и меньше нижней границы цикла инициализации** 
+**SEM3.3 - Диапазон используемых индексов не инициализирован полностью** 
 
 Prolog
 
 ----
 {
-    "error_code": "LUNA18",
+    "error_code": "SEM3.3",
     "details": {
-        "initialized": <index_range>,
-        "used": <index_range>
+        "initialized": [
+            [<index_range>, [список expression]],
+            ...
+        ],
+        "used": <index_range>,
+        "use_conditions": [список expression]
     }
 }
 ----
 
-**LUNA19. Несоответствие границ циклов инициализации и использования - Нижняя граница цикла использования строго меньше нижней границы цикла инициализации** 
-
-Prolog
-
-----
-{
-    "error_code": "LUNA19",
-    "details": {
-        "initialized": <index_range>,
-        "used": <index_range>
-    }
-}
-----
-
-**LUNA20. Несоответствие границ циклов инициалиации и использования - Верхняя граница цикла использования может быть как меньше, так и больше верхней границы цикла инициализации** 
-
-Prolog
-
-----
-{
-    "error_code": "LUNA20",
-    "details": {
-        "initialized": <index_range>,
-        "used": <index_range>
-    }
-}
-----
-
-**LUNA21. Несоответствие границ циклов инициалиации и использования - Верхняя граница цикла использования строго больше верхней границы цикла инициализации** 
-
-Prolog
-
-----
-{
-    "error_code": "LUNA21",
-    "details": {
-        "initialized": <index_range>,
-        "used": <index_range>
-    }
-}
-----
-
-**LUNA22. Шаг цикла использования не кратен шагу цикла инициализации**
-
-Prolog
-
-----
-{
-    "error_code": "LUNA22",
-    "details": {
-        "initialized": <index_range>,
-        "used": <index_range>
-    }
-}
-----
-
-**LUNA23. Формула в if тождественно истинна/ложна**
+**SEM5 - Формула в if тождественно истинна/ложна**
 
 DDG, Prolog
 
 ----
 {
-    "error_code": "LUNA23",
+    "error_code": "SEM5",
     "details": {
         "type": bool,
         "condition": string, //expression
-        "where": <_call_stack_entry_>
+        "where": <call_stack_entry>
     }
 }
 ----
@@ -474,17 +408,17 @@ DDG, Prolog
 }
 ----
 
-**LUNA25. Операторы, возвращающие булево значение, используются в целочисленном контексте**
+**SEM7 - Операторы, возвращающие булево значение, используются в целочисленном контексте**
 
 Prolog
 
 ----
 {
-    "error_code": "LUNA25",
+    "error_code": "SEM7",
     "details": {
         "bad_expr": string, //expression
         "arg_index": int,
-        "where": <_call_stack_entry_>
+        "where": <call_stack_entry>
     }
 }
 ----
@@ -584,17 +518,15 @@ DDG
 }
 ----
 
-**LUNA35. Пересечение диапазонов инициализируемых индексов**
+**SEM2.2 - Пересечение диапазонов инициализируемых индексов**
 
 Prolog
 
 ----
 {
-    "error_code": "LUNA35",
+    "error_code": "SEM2.2",
     "details": {
-        "ranges": [
-            список <_index_range_>, пока что всегда из двух
-        ]
+        "ranges": [<index_range>, <index_range>]
     }
 }
 ----
@@ -609,27 +541,6 @@ DDG
     "details": {
         "expression": string,
         "callstack": _<call_stack>_
-    }
-}
-----
-
-**LUNA37. Нет (гарантированного) цикла инициализации**
-
-Prolog
-
-* use_conditions, initialized, init_conditions: опционально, если циклы инициализации под условиями, которые могут не выполниться.
-----
-{
-    "error_code": "LUNA37",
-    "details": {
-        "used": <_index_range_>,
-        "use_conditions": [
-            список _expression_,
-        ],
-        "initialized": <_index_range_>,
-        "init_conditions": [
-            список _expression_,
-        ]
     }
 }
 ----
