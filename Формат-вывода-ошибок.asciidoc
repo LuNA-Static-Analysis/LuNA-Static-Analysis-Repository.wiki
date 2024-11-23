@@ -99,14 +99,84 @@ _Пример:_
  * `true`: `expression` - глобальное/истинное выражение,
  * `where`: `call_stack` - место использования.
 
+_Пример:_
+```
+{
+  "df": {
+    "declared": [
+      [
+        {
+          "file": "./main.fa",
+          "line": 9,
+          "name": "main"
+        }
+      ]
+    ],
+    "name": "y"
+  },
+  "local": "x[index]",
+  "true": "y[((j + 1) - 1)]",
+  "where": [
+    {
+      "file": "./main.fa",
+      "line": 9,
+      "name": "main"
+    },
+    {
+      "file": "./main.fa",
+      "line": 16,
+      "name": "int_set_at"
+    },
+    {
+      "file": "./main.fa",
+      "line": 5,
+      "name": "int_set"
+    }
+  ]
+}
+```
+
 ### *Индексированный ФД/Диапазон индексов (_index_range_)*
 
- * `df_ref`: `df_ref` - информация об индексируемом ФД [1],
+ * `df`: `df_ref` - информация об индексируемом ФД [1],
  * `loop`: `for` - цикл, задающий диапазон индексов,
  * `step`: `expression` - шаг индекса;
  * `offset`:  `expression` - смещение индекса.
 
 Рассматриваются выражения вида `step * loop.var + offset`.
+
+_Пример:_
+```
+{
+  "df": {
+    "df": {
+      "declared": [
+        [
+          {
+            "file": "./main.fa",
+            "line": 4,
+            "name": "main"
+          }
+        ]
+      ],
+      "name": "x"
+    },
+    "local": "x[(2 * i)]",
+    "true": "x[(2 * i)]",
+    "where": <call_stack>
+  },
+  "loop": {
+    "first": "0",
+    "last": "5",
+    "var": "i",
+    "where": <call_stack>
+  },
+  "offset": "0",
+  "step": "2",
+  "true_lower": "0",
+  "true_upper": "10"
+}
+```
 
 ### *ФК (_sub_)*
 
