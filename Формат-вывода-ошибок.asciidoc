@@ -588,6 +588,20 @@ DDG
 }
 ----
 
+**SEM2.1 - Повторная инициализация одиночного ФД**
+
+Prolog
+
+----
+{
+    "error_code": "SEM2.2",
+    "details": {
+        "initialized": <df_ref>,
+        "other_initializations": [<df_ref> | <index_range>, ...]
+    }
+}
+----
+
 **SEM2.2 - Пересечение диапазонов инициализируемых индексов**
 
 Prolog
