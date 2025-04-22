@@ -430,6 +430,20 @@ AST, DDG
 }
 ----
 
+**SEM3.1 - Неинициализированный ФД используется вне цикла** 
+
+Prolog
+
+----
+{
+    "error_code": "SEM3.1",
+    "details": {
+        "initialized": [<df_ref> | <index_range>, ...],
+        "used": <index_range>
+    }
+}
+----
+
 **SEM3.3 - Диапазон используемых индексов не инициализирован полностью** 
 
 Prolog
@@ -438,12 +452,8 @@ Prolog
 {
     "error_code": "SEM3.3",
     "details": {
-        "initialized": [
-            [<index_range>, [список expression]],
-            ...
-        ],
-        "used": <index_range>,
-        "use_conditions": [список expression]
+        "initialized": [<df_ref> | <index_range>, ...],
+        "used": <index_range>
     }
 }
 ----
@@ -594,7 +604,7 @@ Prolog
 
 ----
 {
-    "error_code": "SEM2.2",
+    "error_code": "SEM2.1",
     "details": {
         "initialized": <df_ref>,
         "other_initializations": [<df_ref> | <index_range>, ...]
