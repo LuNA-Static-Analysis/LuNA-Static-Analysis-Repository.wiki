@@ -439,7 +439,7 @@ Prolog
     "error_code": "SEM3.1",
     "details": {
         "initialized": [<df_ref> | <index_range>, ...],
-        "used": <index_range>
+        "used": <df_ref>
     }
 }
 ----
